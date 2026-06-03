@@ -1,0 +1,487 @@
+--- Page 1 ---
+ATIVIDADE PRÁTICA - REACT
+Catálogo de Filmes - SENAI Flix
+Unidade Curricular Desenvolvimento de Aplicações Front-End / React
+Tema Componentização, estado, listas, pesquisa e Styled
+Components
+Tipo de atividade Prática individual
+Pontuação sugerida 10,0 pontos
+Entrega Projeto funcionando, prints e pasta compactada ou link
+do GitHub
+1. Situação-problema
+Uma plataforma de entretenimento deseja criar uma página simples para apresentar filmes disponíveis em seu
+catálogo. O usuário deverá conseguir pesquisar filmes pelo nome e visualizar alguns lançamentos em destaque.
+Você deverá desenvolver essa interface utilizando React, componentes, estado com useState, listas com .map() e
+estilização com Styled Components.
+2. Objetivo da atividade
+ Criar uma aplicação React chamada SENAI Flix ou outro nome escolhido pelo aluno.
+ Organizar a aplicação em componentes reutilizáveis.
+ Criar um cabeçalho com logo, menu e ícones.
+ Criar uma área de pesquisa de filmes.
+ Exibir os resultados da pesquisa na tela.
+ Criar uma seção de últimos lançamentos.
+ Personalizar textos, cores, imagens e nomes dos filmes.
+3. Imagens de exemplo
+Use imagens próprias ou utilize imagens simples para representar logo, perfil, favorito e capa dos filmes. Abaixo
+estão exemplos visuais que podem ser substituídos pelo aluno.
+Logo Perfil Favorito Filme
+logo.png perfil.png favorito.png filme.png
+Sugestão: salve todos os arquivos dentro da pasta src/imagens com os nomes indicados acima.
+
+--- Page 2 ---
+Links para download das imagens
+Baixe as imagens abaixo e salve todas dentro da pasta src/imagens com exatamente os nomes indicados.
+Imagem Salvar como Link para download
+Abrir link da imagem
+Logo do sistema logo.png https://cdn-icons-png.flaticon.com/512/777/77
+7242.png
+Abrir link da imagem
+Ícone de perfil perfil.png https://cdn-icons-png.flaticon.com/512/1077/1
+077114.png
+Abrir link da imagem
+Ícone de favorito favorito.png https://cdn-icons-png.flaticon.com/512/833/83
+3472.png
+Abrir link da imagem
+Imagem padrão de filme filme.png https://cdn-icons-png.flaticon.com/512/3163/3
+163478.png
+Orientação importante:
+ Clique no link da imagem, salve o arquivo no computador e renomeie conforme indicado.
+ Coloque os quatro arquivos dentro de src/imagens.
+ Os nomes devem ficar exatamente assim: logo.png, perfil.png, favorito.png e filme.png.
+ Não utilize espaços ou acentos nos nomes dos arquivos.
+Estrutura esperada da pasta:
+src
+└── imagens
+├── logo.png
+├── perfil.png
+├── favorito.png
+└── filme.png
+4. Estrutura final esperada
+senai-flix
+├── public
+├── src
+│ ├── componentes
+│ │ ├── Header
+│ │ │ └── index.js
+│ │ ├── Logo
+│ │ │ └── index.js
+│ │ ├── OpcoesHeader
+│ │ │ └── index.js
+│ │ ├── IconesHeader
+│ │ │ └── index.js
+│ │ ├── Input
+│ │ │ └── index.js
+│ │ ├── Pesquisa
+│ │ │ ├── index.js
+│ │ │ └── dadosPesquisa.js
+│ │ └── UltimosLancamentos
+│ │ └── index.js
+│ ├── imagens
+
+--- Page 3 ---
+│ │ ├── logo.png
+│ │ ├── perfil.png
+│ │ ├── favorito.png
+│ │ └── filme.png
+│ ├── App.js
+│ └── index.js
+5. Passo a passo detalhado
+Passo 1 - Criar a pasta do projeto
+Crie uma pasta chamada senai-flix e abra essa pasta no Visual Studio Code.
+senai-flix
+Passo 2 - Criar o projeto React
+No terminal do VS Code, execute o comando abaixo. Aguarde a instalação finalizar.
+npx create-react-app .
+npm start
+Passo 3 - Limpar o projeto inicial
+No arquivo App.js, apague o conteúdo padrão e deixe apenas uma tela simples para teste.
+function App() {
+return (
+<div>
+<h1>SENAI Flix</h1>
+</div>
+)
+}
+export default App
+Passo 4 - Instalar o Styled Components
+Pare o projeto com CTRL + C e instale a biblioteca de estilização.
+npm install styled-components
+npm start
+Passo 5 - Criar as pastas do projeto
+Dentro de src, crie as pastas componentes e imagens. Dentro de componentes, crie as pastas Header, Logo,
+OpcoesHeader, IconesHeader, Input, Pesquisa e UltimosLancamentos.
+Passo 6 - Criar o componente Logo
+Crie o arquivo src/componentes/Logo/index.js. Esse componente deverá exibir a imagem da logo e o nome do
+sistema.
+import styled from 'styled-components'
+import logo from '../../imagens/logo.png'
+const LogoContainer = styled.div`
+display: flex;
+align-items: center;
+
+--- Page 4 ---
+color: white;
+font-size: 28px;
+`
+const LogoImagem = styled.img`
+width: 45px;
+margin-right: 10px;
+`
+function Logo() {
+return (
+<LogoContainer>
+<LogoImagem src={logo} alt="Logo SENAI Flix" />
+<p><strong>SENAI</strong> Flix</p>
+</LogoContainer>
+)
+}
+export default Logo
+Passo 7 - Criar o componente OpcoesHeader
+Crie o arquivo src/componentes/OpcoesHeader/index.js. O menu deverá ser criado a partir de uma lista
+usando .map().
+import styled from 'styled-components'
+const opcoes = ['FILMES', 'SÉRIES', 'FAVORITOS']
+const Opcoes = styled.ul`
+display: flex;
+align-items: center;
+`
+const Opcao = styled.li`
+list-style: none;
+font-size: 16px;
+margin: 0 20px;
+cursor: pointer;
+color: white;
+`
+function OpcoesHeader() {
+return (
+<Opcoes>
+{opcoes.map((texto) => (
+<Opcao>{texto}</Opcao>
+))}
+</Opcoes>
+)
+}
+export default OpcoesHeader
+
+--- Page 5 ---
+Passo 8 - Criar o componente IconesHeader
+Crie o arquivo src/componentes/IconesHeader/index.js. Os ícones também deverão ser renderizados com .map().
+import styled from 'styled-components'
+import perfil from '../../imagens/perfil.png'
+import favorito from '../../imagens/favorito.png'
+const icones = [perfil, favorito]
+const Icones = styled.ul`
+display: flex;
+align-items: center;
+`
+const Icone = styled.li`
+list-style: none;
+margin-left: 25px;
+cursor: pointer;
+`
+const IconeImagem = styled.img`
+width: 28px;
+filter: invert(1);
+`
+function IconesHeader() {
+return (
+<Icones>
+{icones.map((icone) => (
+<Icone>
+<IconeImagem src={icone} alt="ícone" />
+</Icone>
+))}
+</Icones>
+)
+}
+export default IconesHeader
+Passo 9 - Criar o componente Header
+Crie o arquivo src/componentes/Header/index.js. Esse componente deverá reunir Logo, OpcoesHeader e
+IconesHeader.
+import styled from 'styled-components'
+import Logo from '../Logo'
+import OpcoesHeader from '../OpcoesHeader'
+import IconesHeader from '../IconesHeader'
+const HeaderContainer = styled.header`
+background-color: #111;
+display: flex;
+align-items: center;
+justify-content: center;
+
+--- Page 6 ---
+gap: 40px;
+padding: 15px 0;
+`
+function Header() {
+return (
+<HeaderContainer>
+<Logo />
+<OpcoesHeader />
+<IconesHeader />
+</HeaderContainer>
+)
+}
+export default Header
+Passo 10 - Configurar o App.js com o Header
+import styled from 'styled-components'
+import Header from './componentes/Header'
+const AppContainer = styled.div`
+width: 100vw;
+min-height: 100vh;
+background-color: #141414;
+`
+function App() {
+return (
+<AppContainer>
+<Header />
+</AppContainer>
+)
+}
+export default App
+Teste no navegador. O cabeçalho deverá aparecer com logo, menu e ícones.
+Passo 11 - Criar o componente Input
+Crie o arquivo src/componentes/Input/index.js. Esse será o campo reutilizável da pesquisa.
+import styled from 'styled-components'
+const Input = styled.input`
+border: 1px solid #fff;
+background: transparent;
+padding: 18px 40px;
+border-radius: 30px;
+width: 300px;
+color: #fff;
+font-size: 16px;
+outline: none;
+&::placeholder {
+
+--- Page 7 ---
+color: #fff;
+}
+`
+export default Input
+Passo 12 - Criar os dados dos filmes
+Dentro da pasta Pesquisa, crie o arquivo dadosPesquisa.js. Esse arquivo simulará uma pequena base de dados de
+filmes.
+import filme from '../../imagens/filme.png'
+export const filmes = [
+{ nome: 'React: O Filme', id: 1, src: filme },
+{ nome: 'Missão JavaScript', id: 2, src: filme },
+{ nome: 'O Programador do Futuro', id: 3, src: filme },
+{ nome: 'Bug em Produção', id: 4, src: filme },
+{ nome: 'Full Stack Wars', id: 5, src: filme },
+{ nome: 'A Origem do Código', id: 6, src: filme }
+]
+Passo 13 - Criar o componente Pesquisa
+Crie o arquivo src/componentes/Pesquisa/index.js. Ele terá o campo de busca, o estado da pesquisa e a exibição
+dos resultados.
+import { useState } from 'react'
+import styled from 'styled-components'
+import Input from '../Input'
+import { filmes } from './dadosPesquisa'
+const PesquisaContainer = styled.section`
+background-image: linear-gradient(90deg, #141e30, #243b55);
+color: #fff;
+text-align: center;
+padding: 80px 0;
+`
+const Titulo = styled.h2`
+font-size: 36px;
+`
+const Subtitulo = styled.h3`
+font-size: 18px;
+font-weight: 400;
+margin-bottom: 35px;
+`
+const Resultado = styled.div`
+display: flex;
+justify-content: center;
+gap: 25px;
+margin-top: 30px;
+flex-wrap: wrap;
+`
+
+--- Page 8 ---
+const CardFilme = styled.div`
+width: 180px;
+background-color: #fff;
+color: #111;
+padding: 15px;
+border-radius: 10px;
+`
+const CapaFilme = styled.img`
+width: 100px;
+`
+function Pesquisa() {
+const [filmesPesquisados, setFilmesPesquisados] = useState([])
+return (
+<PesquisaContainer>
+<Titulo>Qual filme você quer assistir?</Titulo>
+<Subtitulo>Encontre filmes disponíveis no catálogo.</Subtitulo>
+<Input
+placeholder="Digite o nome do filme"
+onBlur={evento => {
+const textoDigitado = evento.target.value
+const resultadoPesquisa = filmes.filter(filme =>
+filme.nome.toLowerCase().includes(textoDigitado.toLowerCase())
+)
+setFilmesPesquisados(resultadoPesquisa)
+}}
+/>
+<Resultado>
+{filmesPesquisados.map(filme => (
+<CardFilme>
+<p>{filme.nome}</p>
+<CapaFilme src={filme.src} alt={filme.nome} />
+</CardFilme>
+))}
+</Resultado>
+</PesquisaContainer>
+)
+}
+export default Pesquisa
+Passo 14 - Importar Pesquisa no App.js
+import styled from 'styled-components'
+import Header from './componentes/Header'
+import Pesquisa from './componentes/Pesquisa'
+
+--- Page 9 ---
+const AppContainer = styled.div`
+width: 100vw;
+min-height: 100vh;
+background-color: #141414;
+`
+function App() {
+return (
+<AppContainer>
+<Header />
+<Pesquisa />
+</AppContainer>
+)
+}
+export default App
+Teste: digite React no campo de pesquisa e clique fora do campo. O filme correspondente deverá aparecer.
+Passo 15 - Criar o componente UltimosLancamentos
+Crie o arquivo src/componentes/UltimosLancamentos/index.js. Essa seção exibirá filmes em destaque.
+import styled from 'styled-components'
+import filme from '../../imagens/filme.png'
+const lancamentos = [
+{ nome: 'Front-End: A Origem', id: 1, src: filme },
+{ nome: 'O Retorno do Dev', id: 2, src: filme },
+{ nome: 'Full Stack Wars', id: 3, src: filme },
+{ nome: 'Node.js Reloaded', id: 4, src: filme }
+]
+const LancamentosContainer = styled.section`
+background-color: #f5f5f5;
+padding: 50px 0;
+text-align: center;
+`
+const Titulo = styled.h2`
+color: #111;
+font-size: 32px;
+`
+const Filmes = styled.div`
+display: flex;
+justify-content: center;
+gap: 30px;
+flex-wrap: wrap;
+`
+const FilmeCard = styled.div`
+background-color: #fff;
+width: 180px;
+padding: 20px;
+
+--- Page 10 ---
+border-radius: 10px;
+`
+const Capa = styled.img`
+width: 100px;
+`
+function UltimosLancamentos() {
+return (
+<LancamentosContainer>
+<Titulo>Últimos Lançamentos</Titulo>
+<Filmes>
+{lancamentos.map(filme => (
+<FilmeCard>
+<Capa src={filme.src} alt={filme.nome} />
+<p>{filme.nome}</p>
+</FilmeCard>
+))}
+</Filmes>
+</LancamentosContainer>
+)
+}
+export default UltimosLancamentos
+Passo 16 - Finalizar o App.js
+import styled from 'styled-components'
+import Header from './componentes/Header'
+import Pesquisa from './componentes/Pesquisa'
+import UltimosLancamentos from './componentes/UltimosLancamentos'
+const AppContainer = styled.div`
+width: 100vw;
+min-height: 100vh;
+background-color: #141414;
+`
+function App() {
+return (
+<AppContainer>
+<Header />
+<Pesquisa />
+<UltimosLancamentos />
+</AppContainer>
+)
+}
+export default App
+6. Testes obrigatórios
+1. Verificar se o projeto abre no navegador sem erros.
+
+--- Page 11 ---
+2. Verificar se o cabeçalho aparece corretamente.
+3. Verificar se a logo aparece.
+4. Verificar se o menu aparece com as opções FILMES, SÉRIES e FAVORITOS.
+5. Verificar se os ícones aparecem no cabeçalho.
+6. Verificar se a área de pesquisa aparece.
+7. Digitar o nome de um filme e clicar fora do campo.
+8. Verificar se o resultado aparece corretamente.
+9. Testar a pesquisa com letras maiúsculas e minúsculas.
+10. Verificar se a seção Últimos Lançamentos aparece.
+11. Conferir se não existem erros no console do navegador.
+7. Personalização obrigatória
+O projeto não poderá ser exatamente igual ao exemplo. Cada aluno deverá alterar:
+ Nome do sistema.
+ Cores principais.
+ Logo.
+ Nomes dos filmes.
+ Quantidade de filmes.
+ Textos das seções.
+ Imagens.
+ Opções do menu.
+8. Critérios de avaliação
+Critério Pontuação
+Criou corretamente o projeto React 1,0
+Organizou o projeto em componentes 1,0
+Criou Header com logo, menu e ícones 1,0
+Utilizou .map() corretamente 1,0
+Utilizou Styled Components 1,5
+Criou a área de pesquisa 1,0
+Implementou pesquisa com useState e filter 1,5
+Criou a seção de últimos lançamentos 1,0
+Personalizou o projeto 0,5
+Código organizado e funcionando 0,5
+Total 10,0
+9. Entrega da atividade
+ Pasta compactada do projeto ou link do GitHub.
+ Print da tela inicial.
+ Print da pesquisa funcionando.
+ Código organizado em componentes.
+ Breve explicação do que foi desenvolvido.
+10. Desafio extra
+ Mostrar a mensagem "Nenhum filme encontrado" quando a pesquisa não tiver resultado.
+ Criar botão para adicionar aos favoritos.
+ Adicionar categoria aos filmes: Ação, Comédia, Suspense ou Ficção Científica.
+ Criar cards mais parecidos com uma plataforma de streaming.
+ Deixar o layout responsivo para celular.
+
+--- Page 12 ---
+ Criar uma página de detalhes do filme.
+Bom desenvolvimento!
+
